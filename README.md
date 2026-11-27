@@ -11,18 +11,14 @@ The problems I like most are about correctness under failure: retries that can't
   Stripe-style payments API with idempotency keys, a double-entry ledger, a transactional outbox, signed webhooks and daily reconciliation. Chaos tests replay [N] retried and faulted requests with zero duplicate charges and zero unbalanced transactions; [X] RPS at p99 [Y] ms in k6.
 -->
 
-<!-- Step 1: uncomment once engineer-radar is public.
 - **[EngineerRadar](https://github.com/Yanyi-He/engineer-radar)** · Python, uv, pytest, GitHub Actions\
   Daily news pipeline for AI and backend engineers. A tiered LLM pipeline triages 25 sources; every claim the writer model produces must quote its source, and the quote and every number are verified in code before the note is written. With no API key or budget it falls back to a rule-ranked digest.
--->
 
 - **[ai-engineer-roadmap](https://github.com/Yanyi-He/ai-engineer-roadmap)** · Python, generated docs, CI\
   An AI Engineer learning route built from 367 job descriptions and official vacancy data: 127 units, 17 labs, 4 capstones and 381 interview self-checks. Pages and charts are generated from JSON data and checked by a CI validator.
 
-<!-- Step 1: uncomment once studybuddy is public.
 - **[StudyBuddy](https://github.com/Yanyi-He/studybuddy)** · Python, SQLite FTS5\
   Local-first learning ledger. Indexes an Obsidian vault without writing to it, records learning evidence as append-only events, and rebuilds state from a JSONL log.
--->
 
 - **[resume-agent-backend](https://github.com/Yanyi-He/resume-agent-backend)** · Python, FastAPI, LangGraph, PostgreSQL, Docker\
   Résumé optimizer API. A multi-agent LangGraph workflow tailors a résumé to a job description, scores ATS, hiring-manager and truthfulness risks, and writes PDF and DOCX output. Deterministic mock agents let the whole pipeline run offline without API keys.
