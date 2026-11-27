@@ -11,6 +11,9 @@ The problems I like most are about correctness under failure: retries that can't
   Stripe-style payments API with idempotency keys, a double-entry ledger, a transactional outbox, signed webhooks and daily reconciliation. Chaos tests replay [N] retried and faulted requests with zero duplicate charges and zero unbalanced transactions; [X] RPS at p99 [Y] ms in k6.
 -->
 
+- **[COAN](https://github.com/Yanyi-He/coan)** · Django REST Framework, Wagtail, Next.js, PostgreSQL, Redis, Celery\
+  Bilingual community platform for newcomers to Canada. A Next.js backend-for-frontend keeps API tokens server-side; event registration never oversells under concurrent requests, and point spending is idempotent. The assistant combines hybrid retrieval with bandit strategy selection and off-policy evaluation.
+
 - **[EngineerRadar](https://github.com/Yanyi-He/engineer-radar)** · Python, uv, pytest, GitHub Actions\
   Daily news pipeline for AI and backend engineers. A tiered LLM pipeline triages 25 sources; every claim the writer model produces must quote its source, and the quote and every number are verified in code before the note is written. With no API key or budget it falls back to a rule-ranked digest.
 
@@ -22,11 +25,6 @@ The problems I like most are about correctness under failure: retries that can't
 
 - **[resume-agent-backend](https://github.com/Yanyi-He/resume-agent-backend)** · Python, FastAPI, LangGraph, PostgreSQL, Docker\
   Résumé optimizer API. A multi-agent LangGraph workflow tailors a résumé to a job description, scores ATS, hiring-manager and truthfulness risks, and writes PDF and DOCX output. Deterministic mock agents let the whole pipeline run offline without API keys.
-
-<!-- Uncomment if COAN agrees to open-source the platform.
-- **[COAN](https://github.com/Yanyi-He/coan)** · Django REST Framework, Wagtail, Next.js, PostgreSQL, Redis, Celery\
-  Bilingual community platform for newcomers to Canada. Next.js backend-for-frontend keeps tokens server-side, registration APIs stay correct under concurrent retries, and the assistant uses hybrid retrieval with off-policy evaluation.
--->
 
 ## Work I can't link
 
