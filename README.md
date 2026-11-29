@@ -1,6 +1,6 @@
 # Yanyi He
 
-I build backend and AI systems. I'm a Software Engineer Co-op at BMO, working on TypeScript/Node.js APIs on AWS and LLM agent services with LangGraph and Amazon Bedrock. I'm finishing an MS in Computer Science at Georgia Tech (April 2027) and looking for new-grad software engineering roles in Canada and the US.
+I build backend and AI systems. I'm a Software Engineer Co-op at BMO, working on TypeScript/Node.js APIs on AWS and LLM agent services with LangGraph and Amazon Bedrock. I'm finishing an MS in Computer Science at Georgia Tech and M.eng in Automation and Smart Systems at McMaster University(April 2027) and looking for new-grad software engineer/AI engineer roles in Canada and the US.
 
 The problems I like most are about correctness under failure: retries that can't charge twice, caches that stay consistent, and LLM output that is checked in code before anyone relies on it.
 
