@@ -11,6 +11,9 @@ The problems I like most are about correctness under failure: retries that can't
   Stripe-style payments API with idempotency keys, a double-entry ledger, a transactional outbox, signed webhooks and daily reconciliation. Chaos tests replay [N] retried and faulted requests with zero duplicate charges and zero unbalanced transactions; [X] RPS at p99 [Y] ms in k6.
 -->
 
+- **[Shortloop](https://github.com/Yanyi-He/shortloop)** · Go, CloudWeGo Kitex/Hertz, MySQL, Redis, Kafka, FFmpeg, Kubernetes\
+  TikTok-style short-video platform built as Go microservices. Transcoding workers hold fenced leases, so a paused worker can never commit over its successor; transactional outboxes keep events in per-key order across competing relays; like counters stay exact under concurrent and duplicate taps. Integration tests against real MySQL and Redis check all three. The feed runs multi-channel recall, an online multi-task ranker modelled on ByteDance's Monolith, and a rerank step.
+
 - **[COAN](https://github.com/Yanyi-He/coan)** · Django REST Framework, Wagtail, Next.js, PostgreSQL, Redis, Celery\
   Bilingual community platform for newcomers to Canada. A Next.js backend-for-frontend keeps API tokens server-side; event registration never oversells under concurrent requests, and point spending is idempotent. The assistant combines hybrid retrieval with bandit strategy selection and off-policy evaluation.
 
