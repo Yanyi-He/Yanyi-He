@@ -4,34 +4,38 @@ I build backend and AI systems. I'm a Software Engineer Co-op at BMO, working on
 
 The problems I like most are about correctness under failure: retries that can't charge twice, caches that stay consistent, and LLM output that is checked in code before anyone relies on it.
 
-## Projects
-
-<!-- v2 (after the ledgerline MVP, ~Jan 2027): put ledgerline first.
-- **[ledgerline](https://github.com/Yanyi-He/ledgerline)** · TypeScript, PostgreSQL, AWS CDK, SQS\
-  Stripe-style payments API with idempotency keys, a double-entry ledger, a transactional outbox, signed webhooks and daily reconciliation. Chaos tests replay [N] retried and faulted requests with zero duplicate charges and zero unbalanced transactions; [X] RPS at p99 [Y] ms in k6.
--->
+## Selected projects
 
 - **[Shortloop](https://github.com/Yanyi-He/shortloop)** · Go, CloudWeGo Kitex/Hertz, MySQL, Redis, Kafka, FFmpeg, Kubernetes\
-  TikTok-style short-video platform built as Go microservices. Transcoding workers hold fenced leases, so a paused worker can never commit over its successor; transactional outboxes keep events in per-key order across competing relays; like counters stay exact under concurrent and duplicate taps. Integration tests against real MySQL and Redis check all three. The feed runs multi-channel recall, an online multi-task ranker modelled on ByteDance's Monolith, and a rerank step.
+  Short-video backend with fenced transcoding leases, transactional outboxes and idempotent engagement writes. Redis counters converge to MySQL counts through reconciliation. Integration tests exercise concurrent uploads, stale workers, retries and counter drift; CI also runs the full pipeline on Compose and kind. [Design and tradeoffs](https://github.com/Yanyi-He/shortloop/blob/main/docs/ARCHITECTURE.md) · [Measured results and limits](https://github.com/Yanyi-He/shortloop/blob/main/docs/BENCHMARKS.md).
+
+- **[BeaverKV](https://github.com/Yanyi-He/beaverkv)** · Go, Raft, WAL, TLS/mTLS\
+  Fixed-membership coordination store with a hand-written consensus core, fsynced WAL, snapshots and retry identities preserved across restarts. Real-process tests exercise leader loss, minority reads, full restart and backup restoration. Logged reads favor a small, auditable implementation over read throughput. [Architecture](https://github.com/Yanyi-He/beaverkv/blob/main/docs/ARCHITECTURE.md) · [Production readiness gates](https://github.com/Yanyi-He/beaverkv/blob/main/docs/PRODUCTION.md).
 
 - **[COAN](https://github.com/Yanyi-He/coan)** · Django REST Framework, Wagtail, Next.js, PostgreSQL, Redis, Celery\
-  Bilingual community platform for newcomers to Canada. A Next.js backend-for-frontend keeps API tokens server-side; event registration never oversells under concurrent requests, and point spending is idempotent. The assistant combines hybrid retrieval with bandit strategy selection and off-policy evaluation.
+  Bilingual community platform for newcomers to Canada. A Next.js backend-for-frontend keeps API tokens server-side; conditional database updates and unique constraints protect event capacity, orders and points. The assistant combines retrieval with contextual-bandit strategy selection and offline policy evaluation. [Design](https://github.com/Yanyi-He/coan/blob/main/docs/DESIGN.md) · [Decision records](https://github.com/Yanyi-He/coan/tree/main/docs/adr).
 
 - **[EngineerRadar](https://github.com/Yanyi-He/engineer-radar)** · Python, uv, pytest, GitHub Actions\
-  Daily news pipeline for AI and backend engineers. A tiered LLM pipeline triages 25 sources; every claim the writer model produces must quote its source, and the quote and every number are verified in code before the note is written. With no API key or budget it falls back to a rule-ranked digest.
-
-- **[ai-engineer-roadmap](https://github.com/Yanyi-He/ai-engineer-roadmap)** · Python, generated docs, CI\
-  An AI Engineer learning route built from 367 job descriptions and official vacancy data: 127 units, 17 labs, 4 capstones and 381 interview self-checks. Pages and charts are generated from JSON data and checked by a CI validator.
+  Daily news pipeline with source-reference, quoted-span and numeric checks before publishing a generated claim. These checks verify provenance and numeric presence; semantic support still needs evaluation. It degrades to a rule-ranked digest when model access or budget is unavailable, and preserves user edits in generated Obsidian notes. [Architecture](https://github.com/Yanyi-He/engineer-radar/blob/main/docs/ARCHITECTURE.md).
 
 - **[StudyBuddy](https://github.com/Yanyi-He/studybuddy)** · Python, SQLite FTS5\
-  Local-first learning ledger. Indexes an Obsidian vault without writing to it, records learning evidence as append-only events, and rebuilds state from a JSONL log.
+  Local-first learning ledger. Indexes an Obsidian vault without writing to it, records versioned assessment evidence and append-only corrections, and restores state from a validated JSONL log. The docs distinguish fixed-item results from general mastery. [Architecture and limits](https://github.com/Yanyi-He/studybuddy/blob/main/docs/ARCHITECTURE.md).
 
-- **[resume-agent-backend](https://github.com/Yanyi-He/resume-agent-backend)** · Python, FastAPI, LangGraph, PostgreSQL, Docker\
-  Résumé optimizer API. A multi-agent LangGraph workflow tailors a résumé to a job description, scores ATS, hiring-manager and truthfulness risks, and writes PDF and DOCX output. Deterministic mock agents let the whole pipeline run offline without API keys.
+Also: **[ai-engineer-roadmap](https://github.com/Yanyi-He/ai-engineer-roadmap)** — an AI Engineer learning route built from 367 job descriptions and official vacancy data, with generated bilingual docs and CI validation.
 
-## Work I can't link
+## Open source
 
-My co-op and internship code is private. On my résumé: an asynchronous GenAI backend (FastAPI, LangGraph, SQS-triggered Lambda workers, PostgreSQL checkpoints), a partner-access API on Lambda and API Gateway with role-based access, and a production root-cause analysis across 73K+ API calls.
+- **[Uber Kraken #768](https://github.com/uber/kraken/pull/768)** (merged): replaced the local `errutil` helper with Go's standard `errors.Join`.
+
+## Work I can't share
+
+At **BMO**, I work on **Lexi** and other internal AI and AWS services. The source code is private; these are the areas I contribute to:
+
+- **Agent execution and evaluation:** Python/FastAPI and LangGraph, asynchronous SQS-triggered Lambda workers, RDS PostgreSQL checkpoints, LangSmith tracing and RAGAS evaluation.
+- **Agentic RAG routing:** combining deterministic document lookup with model-based routing, with regression tests to check routing behavior and unnecessary Amazon Bedrock calls.
+- **AWS backend engineering:** TypeScript/Node.js APIs, OAuth and mTLS integration, DynamoDB caching, and production investigations with CloudWatch and Dynatrace. In a separate internal analytics service, I separated FastAPI serving from S3/EventBridge-triggered ECS data builds and worked on snapshot rebuilding and concurrent build deduplication.
+
+I can discuss the failure modes, design choices and evaluation approach using non-confidential examples.
 
 ## Tools I use day to day
 
