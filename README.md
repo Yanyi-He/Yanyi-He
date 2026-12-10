@@ -1,6 +1,6 @@
 # Yanyi He
 
-I build backend and AI systems. I'm a Software Engineer Co-op at BMO, working on TypeScript/Node.js APIs on AWS and LLM agent services with Python, LangGraph and Amazon Bedrock. I'm finishing an MS in Computer Science at Georgia Tech and M.eng in Automation and Smart Systems at McMaster University(April 2027) and looking for new-grad software engineer/AI engineer roles in Canada and the US.
+I build backend and AI systems. I'm a Software Engineer Co-op at Bank of Montreal, working on TypeScript/Node.js APIs on AWS and LLM agent services with Python, LangGraph and Amazon Bedrock. I'm finishing an MS in Computer Science at Georgia Tech and M.eng in Automation and Smart Systems at McMaster University(April 2027) and looking for new-grad software engineer/AI engineer roles in Canada and the US.
 
 ## Selected projects
 
